@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ owner.username }}{% endblock %}
+{% block content %}
+<div class="p-4 rounded-3 shadow-sm mb-4" style="background:#fbf7ee; border-left:6px solid #b08d57;">
+    <h2 style="color:#2c1810;">👤 {{ owner.username }}</h2>
+    <p style="color:#6b5a45;">
+        На сайте с {{ owner.date_joined|date:"d.m.Y" }} · Книг доступно: {{ books.count }}
+    </p>
+</div>
+
+<h4 style="color:#2c1810;">Библиотека {{ owner.username }}</h4>
+<div class="bookshelf mb-4">
+    {% for book in books %}
+        <a href="{% url 'book_detail' book.pk %}" class="book-card">
+            <div class="book-cover">
+                {% if book.image %}<img src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% else %}<div class="no-cover">{{ book.title }}</div>{% endif %}
+            </div>
+            <div class="book-title">{{ book.title }}</div>
+            <div class="book-author">{{ book.author }}</div>
+        </a>
+    {% empty %}
+        <p>Пока нет доступных книг.</p>
+    {% endfor %}
+</div>
+
+<h4 style="color:#2c1810;">Отзывы {{ owner.username }}</h4>
+{% for r in reviews %}
+    <div class="review-card">
+        <a href="{% url 'book_detail' r.book.pk %}">{{ r.book.title }}</a>
+        <span class="rating">{{ r.rating }}★</span>
+        <p class="mb-0 mt-1">{{ r.comment }}</p>
+    </div>
+{% empty %}
+    <p>Отзывов пока нет.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}О проекте{% endblock %}
+{% block content %}
+<div class="p-4 rounded-3 shadow-sm" style="background:#fbf7ee; border-left:6px solid #b08d57;">
+    <h1 style="color:#2c1810;">📚 О проекте «Книжный клуб»</h1>
+    <p class="lead" style="font-style:italic; color:#6b5a45;">
+        Сообщество читателей, которые делятся книгами друг с другом.
+    </p>
+</div>
+
+<div class="row g-4 mt-3">
+    <div class="col-md-6">
+        <div class="p-4 rounded-3 shadow-sm h-100" style="background:#fbf7ee;">
+            <h4 style="color:#2c1810;">Как это работает</h4>
+            <ol style="line-height:1.9;">
+                <li><strong>Зарегистрируйтесь</strong> — создайте аккаунт читателя.</li>
+                <li><strong>Выставьте книги</strong> — добавьте те, что готовы одолжить.</li>
+                <li><strong>Берите чужие</strong> — найдите книгу в каталоге и оставьте заявку.</li>
+                <li><strong>Договаривайтесь</strong> — владелец одобряет заявку, вы встречаетесь.</li>
+                <li><strong>Обсуждайте</strong> — после прочтения оставьте отзыв и оценку.</li>
+                <li><strong>Возвращайте</strong> — владелец отмечает книгу как возвращённую.</li>
+            </ol>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="p-4 rounded-3 shadow-sm h-100" style="background:#fbf7ee;">
+            <h4 style="color:#2c1810;">Возможности</h4>
+            <ul style="line-height:1.9;">
+                <li>📖 Каталог с поиском и фильтром по жанрам</li>
+                <li>📚 Личная библиотека — выставляйте свои книги</li>
+                <li>📨 Двусторонние заявки: просите чужие, одобряйте свои</li>
+                <li>⭐ Отзывы и обсуждения с рейтингом</li>
+                <li>👤 Личный кабинет с историей</li>
+                <li>⚙️ Админка-модератор: заявки, отзывы, пользователи</li>
+                <li>🔌 REST API: <code>/api/books/</code>, <code>/api/reviews/</code>, <code>/api/requests/</code></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="p-4 rounded-3 shadow-sm mt-4" style="background:#fbf7ee;">
+    <h4 style="color:#2c1810;">Частые вопросы</h4>
+
+    <details class="mt-3">
+        <summary style="cursor:pointer; font-weight:bold; color:#2c1810;">Как выставить книгу?</summary>
+        <p class="mt-2">Зарегистрируйтесь → «+ Книга» в навбаре → заполните название, автора, жанр, описание, состояние. Книга сразу появится в каталоге.</p>
+    </details>
+
+    <details class="mt-3">
+        <summary style="cursor:pointer; font-weight:bold; color:#2c1810;">Что если книгу никто не берёт?</summary>
+        <p class="mt-2">Она просто ждёт в каталоге. Можно отредактировать описание или удалить, если передумали.</p>
+    </details>
+
+    <details class="mt-3">
+        <summary style="cursor:pointer; font-weight:bold; color:#2c1810;">Как вернуть книгу?</summary>
+        <p class="mt-2">Владелец заходит в «Заявки ко мне» и нажимает «Возвращена». Книга снова становится доступной.</p>
+    </details>
+
+    <details class="mt-3">
+        <summary style="cursor:pointer; font-weight:bold; color:#2c1810;">Можно ли взять несколько книг сразу?</summary>
+        <p class="mt-2">Да, ограничений нет. Но каждая заявка одобряется владельцем отдельно.</p>
+    </details>
+
+    <details class="mt-3">
+        <summary style="cursor:pointer; font-weight:bold; color:#2c1810;">Кто модерирует отзывы?</summary>
+        <p class="mt-2">Администратор. Если отзыв нарушает правила — его можно скрыть через админку (действие «Снять с публикации»).</p>
+    </details>
+</div>
+{% endblock %}

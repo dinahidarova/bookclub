@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<p style="text-align:center;margin-bottom:16px;">
+    <a href="{% url 'search_openlibrary' %}" class="btn-book" style="background:#b08d57;">
+        🔍 Найти в Open Library
+    </a>
+    <span style="color:#6b5a45;font-size:0.85rem;margin-left:8px;">— автозаполнение из внешней базы</span>
+</p>
+<hr>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm" style="background:#fbf7ee;">
+            <div class="card-body p-4">
+                <h3 class="mb-3" style="color:#2c1810;">{{ title }}</h3>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn-book" type="submit">Сохранить</button>
+                    <a href="{% url 'book_list' %}" class="btn-book" style="background:#6b5a45;">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

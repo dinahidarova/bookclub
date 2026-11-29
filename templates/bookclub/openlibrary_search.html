@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Поиск в Open Library{% endblock %}
+{% block content %}
+<div class="p-4 rounded-3 shadow-sm mb-4" style="background:#fbf7ee; border-left:6px solid #b08d57;">
+    <h2 style="color:#2c1810;">🔍 Поиск книги в Open Library</h2>
+    <p style="color:#6b5a45;">Найдите книгу во внешней базе — данные подставятся в форму автоматически.</p>
+    <form method="get" class="row g-2 mt-3">
+        <div class="col-md-8">
+            <input type="text" name="q" class="form-control" placeholder="Название или автор..." value="{{ query }}">
+        </div>
+        <div class="col-md-4">
+            <button class="btn-book w-100" type="submit">Искать</button>
+        </div>
+    </form>
+</div>
+
+{% if results %}
+    <h4 style="color:#2c1810;">Найдено: {{ results|length }}</h4>
+    <div class="row g-3">
+    {% for r in results %}
+        <div class="col-md-6">
+            <div class="p-3 rounded shadow-sm d-flex gap-3" style="background:#fbf7ee;">
+                {% if r.cover_i %}
+                    <img src="https://covers.openlibrary.org/b/id/{{ r.cover_i }}-M.jpg"
+                         alt="{{ r.title }}" style="width:80px;height:120px;object-fit:cover;border-radius:4px;">
+                {% else %}
+                    <div style="width:80px;height:120px;background:#6b4226;color:#e8d9b5;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:0.7rem;text-align:center;padding:4px;">
+                        Нет обложки
+                    </div>
+                {% endif %}
+                <div class="flex-grow-1">
+                    <h6 style="color:#2c1810;margin-bottom:4px;">{{ r.title }}</h6>
+                    <p style="margin:0;font-size:0.85rem;color:#6b5a45;">
+                        {% if r.author_name %}{{ r.author_name|join:", " }}{% else %}Автор неизвестен{% endif %}
+                        {% if r.first_publish_year %} · {{ r.first_publish_year }}{% endif %}
+                    </p>
+                    <a href="{% url 'import_openlibrary' %}?title={{ r.title|urlencode }}&author={{ r.author_name|join:', '|urlencode }}&year={{ r.first_publish_year|default:'' }}&cover={{ r.cover_i|default:'' }}&subjects={% if r.subject %}{{ r.subject|slice:':3'|join:', '|urlencode }}{% endif %}"
+                       class="btn-book mt-2" style="font-size:0.8rem;padding:6px 14px;">
+                        Выбрать →
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% elif query %}
+    <p>Ничего не найдено. Попробуйте другой запрос.</p>
+{% endif %}
+
+<p class="mt-4"><a href="{% url 'add_book' %}">← Вернуться к ручному вводу</a></p>
+{% endblock %}

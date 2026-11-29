@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<h2 style="color:#2c1810; border-bottom:2px solid #b08d57; padding-bottom:6px;">Мои заявки</h2>
+
+<ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#active">Активные ({{ active.count }})</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#returned">Возвращённые ({{ returned.count }})</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#rejected">Отклонённые ({{ rejected.count }})</a></li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="active">
+        {% include 'bookclub/_requests_table.html' with requests=active empty="У вас нет активных заявок." %}
+    </div>
+    <div class="tab-pane fade" id="returned">
+        {% include 'bookclub/_requests_table.html' with requests=returned empty="Возвращённых книг нет." %}
+    </div>
+    <div class="tab-pane fade" id="rejected">
+        {% include 'bookclub/_requests_table.html' with requests=rejected empty="Отклонённых заявок нет." %}
+    </div>
+</div>
+{% endblock %}

@@ -1,23 +1,45 @@
 {% extends 'base.html' %}
 {% block title %}Личный кабинет{% endblock %}
 {% block content %}
-<h2>Личный кабинет: {{ user.username }}</h2>
-<p>Email: {{ user.email|default:"—" }}</p>
-<p>Дата регистрации: {{ user.date_joined|date:"d.m.Y" }}</p>
+<h2 style="color:#2c1810;">Личный кабинет: {{ user.username }}</h2>
+<p style="color:#6b5a45;">Email: {{ user.email|default:"—" }} · На сайте с {{ user.date_joined|date:"d.m.Y" }}</p>
 
-<h4 class="mt-4">Последние заявки</h4>
-<ul>
-    {% for r in requests %}
-        <li>{{ r.book.title }} — {{ r.get_status_display }} ({{ r.requested_at|date:"d.m.Y" }})</li>
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <a href="{% url 'add_book' %}" class="btn-book w-100 d-block text-center">+ Добавить книгу</a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'incoming_requests' %}" class="btn-book w-100 d-block text-center" style="background:#b08d57;">
+            Заявки на мои книги ({{ incoming_count }})
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'my_requests' %}" class="btn-book w-100 d-block text-center" style="background:#6b5a45;">Мои заявки</a>
+    </div>
+</div>
+
+<h4 style="color:#2c1810;">Мои книги ({{ my_books.count }})</h4>
+<div class="bookshelf mb-4">
+    {% for b in my_books %}
+        <a href="{% url 'book_detail' b.pk %}" class="book-card">
+            <div class="book-cover">
+                {% if b.image %}<img src="{{ b.image.url }}" alt="{{ b.title }}">
+                {% else %}<div class="no-cover">{{ b.title }}</div>{% endif %}
+            </div>
+            <div class="book-title">{{ b.title }}</div>
+            <div class="book-author">{% if b.available %}✓ Доступна{% else %}✗ Занята{% endif %}</div>
+        </a>
     {% empty %}
-        <li>Заявок пока нет.</li>
+        <p>Вы ещё не добавили книг. <a href="{% url 'add_book' %}">Добавить первую</a></p>
     {% endfor %}
-</ul>
+</div>
 
-<h4 class="mt-4">Мои отзывы</h4>
+<h4 style="color:#2c1810;">Мои отзывы ({{ my_reviews.count }})</h4>
 <ul>
-    {% for rev in reviews %}
-        <li><a href="{% url 'book_detail' rev.book.pk %}">{{ rev.book.title }}</a> — {{ rev.rating }}★</li>
+    {% for r in my_reviews %}
+        <li><a href="{% url 'book_detail' r.book.pk %}">{{ r.book.title }}</a> — {{ r.rating }}★
+            {% if not r.is_approved %}<span class="badge bg-warning text-dark">на модерации</span>{% endif %}
+        </li>
     {% empty %}
         <li>Отзывов пока нет.</li>
     {% endfor %}

@@ -1,10 +1,10 @@
 from rest_framework import serializers
-from bookclub.models import Book, Review, BookRequest
+from catalog.models import Book, Review, BookRequest
 
 
 class BookSerializer(serializers.ModelSerializer):
-    author = serializers.StringRelatedField()
-    genre = serializers.StringRelatedField(many=True)
+    owner = serializers.StringRelatedField(read_only=True)
+    genre = serializers.StringRelatedField(many=True, read_only=True)
 
     class Meta:
         model = Book
@@ -17,13 +17,13 @@ class ReviewSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Review
-        fields = ['id', 'user', 'book', 'book_title', 'rating', 'comment', 'created_at']
+        fields = ['id', 'user', 'book', 'book_title', 'rating', 'comment', 'is_approved', 'created_at']
 
 
 class RequestSerializer(serializers.ModelSerializer):
-    user = serializers.StringRelatedField(read_only=True)
+    requester = serializers.StringRelatedField(read_only=True)
     book_title = serializers.CharField(source='book.title', read_only=True)
 
     class Meta:
         model = BookRequest
-        fields = ['id', 'user', 'book', 'book_title', 'status', 'requested_at']
+        fields = ['id', 'requester', 'book', 'book_title', 'status', 'message', 'requested_at']

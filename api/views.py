@@ -1,6 +1,6 @@
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
-from bookclub.models import Book, Review, BookRequest
+from catalog.models import Book, Review, BookRequest
 from .serializers import BookSerializer, ReviewSerializer, RequestSerializer
 
 
@@ -15,7 +15,7 @@ class BookDetailAPIView(generics.RetrieveAPIView):
 
 
 class ReviewListAPIView(generics.ListCreateAPIView):
-    queryset = Review.objects.all()
+    queryset = Review.objects.filter(is_approved=True)
     serializer_class = ReviewSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
 
@@ -29,4 +29,4 @@ class RequestListAPIView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticatedOrReadOnly]
 
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+        serializer.save(requester=self.request.user)

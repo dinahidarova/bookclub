@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Заявка на книгу{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm" style="background:#fbf7ee;">
+            <div class="card-body p-4">
+                <h3 style="color:#2c1810;">Заявка на «{{ book.title }}»</h3>
+                <p style="color:#6b5a45;">Владелец: <strong>{{ book.owner.username }}</strong></p>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn-book" type="submit">Отправить заявку</button>
+                    <a href="{% url 'book_detail' book.pk %}" class="btn-book" style="background:#6b5a45;">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
