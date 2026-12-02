@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-x8k2m9p4q7w1e5r3t6y8u0i2o4a6s8d9f1g3h5j7k9l2z4x6c8v0b'
 
-DEBUG = False
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = [
     'dinahidarova.pythonanywhere.com',
